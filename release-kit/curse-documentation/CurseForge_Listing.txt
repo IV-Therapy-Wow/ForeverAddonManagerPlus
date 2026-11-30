@@ -1,28 +1,19 @@
-CURSEFORGE SUMMARY
+ForeverAddonManagerPlus 1.1.0
 
-Manage addon profiles for World of Warcraft: Forever. Keep separate setups for different locations and class roles, and let the addon switch profiles as you move around the game.
+Keep the right addons enabled for the place you're in — and know when your current setup needs a reload.
 
-DESCRIPTION
+ForeverAddonManagerPlus lets you save different addon setups for World, City, Instance, Raid, Battleground, and Fishing. You can also keep separate profiles for your character's class and role, so the addons you prefer for each situation are ready when you need them.
 
-ForeverAddonManagerPlus keeps separate addon profiles for World, City, Instance, Raid, Battleground, Arena, Tram, Scenario, and Other. It detects the type of area you're in and selects the matching profile. You can also choose DPS, Healer, Tank, or Support for your class and keep a different set of location profiles for each role.
+It does more than switch profiles. The manager compares the addons currently enabled on your character with the profile saved for the situation you're in. A circular border around the minimap button gives you a quick visual cue: synchronized when everything matches, unsynchronized when a reload is needed. You can choose different colours, effects, speeds, and border thickness for each state, including a rotating rainbow. The hover tooltip can show your location, class and role, synchronization status, and addon list.
 
-On a fresh installation, the Default location profiles start with the enabled and disabled choices from Blizzard's AddOns window. After you save your setup, later scans leave your choices alone and only add settings for newly discovered addons.
+Location changes are handled with care. Passing through a city on a flight path won't trigger a profile change, the Deeprun Tram is ignored, and reload reminders stay hidden during combat. Once travel or combat ends, the manager checks again and only shows the reminder if the mismatch is still there. It never reloads the UI without your approval.
 
-The tab you're viewing has a green outline and bright white text. When it matches the area you're actually in, a round green marker and a "THIS RULESET IS ACTIVE" notice identify the active ruleset. The original nebula background stays unchanged.
+Fishing gets its own profile while a fishing rod is equipped. Major city hubs use City; places such as Stranglethorn Vale remain World. Arena and scenario activities use the existing Battleground and Instance profiles rather than separate tabs.
 
-You can create extra named profiles or copy settings from another location tab. The manager asks before copying, and the copied settings stay in the current tab's draft until you press Save Page. Synchronize from Blizzard Settings works the same way for the selected tab. Updating all nine tabs asks for a second confirmation and saves the active profiles in the current profile set.
-
-The addon list scrolls smoothly and has a scrollbar with up and down buttons. The checkbox is the setting saved in the selected profile; the round status icon shows the current state. Green means an addon is enabled and loaded, red means it is disabled or not running, and grey means it isn't installed. Missing addons are hidden by default and can be shown with the Show missing addons checkbox. Their saved choices stay in the registry when they're uninstalled.
-
-Toggle Addons opens Blizzard's built-in AddOns window. If you have unsaved edits, the manager lets you cancel, discard them, or save before switching windows. The Command List button opens a list of slash commands; click a command to select it for copying. The movable minimap button can show your class and role with larger icons, your current location type, and an optional list of addon states. Addon names keep their own colours, with a separate round green or red dot beside each name. City profiles only activate in the major auction-house hubs listed by the addon; inns in smaller towns such as Gadgetzan stay on the World profile.
+Settings save as you change them. Reset Defaults restores only Settings-page preferences, while `/famp reset all` is there when you want to clear every saved profile and start fresh.
 
 Created by IV Therapy
 Waffle House Guild — PVP Ruleset
-November 25, 2026
-Version 1.0.9
+Version 1.1.0
 
-OPEN-SOURCE LICENSE AND COMMUNITY PRINCIPLE
-
-ForeverAddonManagerPlus is an independent community addon for World of Warcraft: Forever and is released under the MIT License. Any player may use, inspect, copy, fork, modify, keep their own version, and share or redistribute the addon without asking me for separate permission. The MIT License requires that its copyright and permission notice be included with copies or substantial portions of the software. It allows use and redistribution without a royalty, and the software is provided "AS IS", without warranty. The license does not grant rights to World of Warcraft trademarks, game content, or third-party materials. This addon was made by IV Therapy of Waffle House Guild on the PVP Ruleset. It is not affiliated with, sponsored by, or endorsed by Blizzard Entertainment or the operators of WoW Forever. The full license text is included with the addon.
-
-I believe making people pay for addons should be against the core values of any real gamer. Games are about enjoying them in the way you want to play, and customization tools and quality-of-life features should be available to everyone. Keeping those tools away from other players only limits how they can enjoy the game and hurts the community as a whole. That's why I make my original addon available without a purchase requirement. The MIT License does not add a non-commercial restriction, so others may redistribute their own copies under its terms, including for a fee. That is part of the license; it doesn't change my view that addons should be freely available to the community.
+ForeverAddonManagerPlus is an independent community addon for World of Warcraft: Forever, released under the MIT License. It is not affiliated with or endorsed by Blizzard Entertainment or the operators of WoW Forever.

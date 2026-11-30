@@ -1,0 +1,31 @@
+ForeverAddonManagerPlus 1.0.10
+
+The location-change reminder now shows ForeverAddonManagerPlus in rainbow text, centered in its title bar.
+
+The location-change reminder now appears in the upper-middle of the screen, where it's easier to see without covering the center of the game.
+
+
+The manager now shows a live synchronized/unsynchronized status by comparing
+loaded addon states with the saved profile for the current location type. The
+status remains visible in Settings after a reload reminder is dismissed and
+updates automatically when the active location type or loaded addon states
+change.
+
+The minimap status border is now a thinner circular ring that follows the
+icon's shape. Its defaults are green when synchronized and red when not
+synchronized. Each state has independent colour-wheel selection, rainbow mode,
+and optional flashing controls.
+
+The tooltip retains independent display options for its title, synchronization
+status, character class, selected role, location type, zone name, and addon
+list. The synchronization line is concise ("Synchronized" or "Not Synchronized")
+and sits directly above the "Addons" heading. Location type text is green;
+zone names are coloured by faction control or contested status. Settings remain
+grouped into Minimap Button, Tooltips, and Live Synchronization Status sections,
+with compact text and clear space above the footer buttons.
+
+The main manager title is centered, slightly larger, rainbow-coloured, and
+shows the version in green.
+
+The location header now reads "Current Location Type" and "Zone", and the
+active-tab label reads "LOCATION TYPE ACTIVE" without the former green icon.

@@ -1,0 +1,39 @@
+ForeverAddonManagerPlus 1.1.0
+November 29, 2026
+
+This update focuses on the two things the manager is here to do: keep the right addons enabled for the place you're in, and let you know when your current setup needs a reload.
+
+Location profiles
+
+The available profile types are World, City, Instance, Raid, Battleground, and Fishing. Fishing is selected while a fishing rod is equipped. City is reserved for the major capital hubs, so places such as Stranglethorn Vale remain World. The Deeprun Tram is ignored rather than treated as another profile type. There are no separate Arena, Scenario, Tram, or Other tabs.
+
+Older profile data for the retired tabs is kept in SavedVariables. Removing those tabs does not delete the saved addon choices associated with them.
+
+The `/famp settype` command is intended for temporary testing. Test overrides clear when the real location or equipped weapon changes, when the UI reloads, or after 60 seconds. Use `/famp settype here` to return to normal detection, and `/famp location` to see both the detected location and any active test override.
+
+Synchronization and reload reminders
+
+The manager compares the saved profile with the enabled state of the addons on your character. Enabled LoadOnDemand addons and recognized conditional dependency modules can remain unloaded until they are needed without creating a false mismatch. The Show Conflicts report lists the addons that really differ from the saved profile.
+
+A circular border around the minimap button shows whether the current setup is synchronized. The two states have their own colour, animation, speed, and inner/outer thickness controls. You can use a solid colour or a rotating rainbow, and choose the effects that suit each state.
+
+The manager avoids prompts for places you only pass through on a flight path and ignores the Deeprun Tram. Reload reminders stay out of the way during combat, then return only if a reload is still needed. The addon never reloads the UI without your approval.
+
+Settings and commands
+
+Settings are saved as soon as you change them. The Settings page shows which options you changed during the current visit, and Reset Defaults restores only those Settings-page preferences. It leaves your location and class/role addon profiles alone.
+
+For a completely fresh start, `/famp reset all` asks for confirmation before clearing all saved manager profiles and preferences. The Command List includes this command, CPU display control, location reporting, and the temporary `/famp settype` options.
+
+The minimap hover tooltip can show the character's class and role, current location, synchronization status, and addon list. CPU usage is optional and can be switched on with `/famp cpu`.
+
+The main addon list is centered in the window, the current location type is selected when the manager opens, and the Settings page has a fixed saved-status footer. Popup buttons and close controls have also been adjusted to keep their text aligned and readable.
+
+Startup compatibility
+The startup and event-registration code now runs in its own scope. This keeps the main Lua chunk within the client's 200-local-variable limit as the addon grows. No saved settings need to be cleared or reconfigured.
+
+Border thickness and Twirl controls
+
+The speed control is now labelled Twirl speed, since it controls both the rotating rainbow and the moving highlight on a solid-colour border. Inner thickness now has 25 positions, from the default ring to a full icon fill. Outer thickness has 8 positions, increasing in 2.5% steps up to 20% beyond the default size.
+
+Existing thickness choices are carried forward proportionally, so updating the addon does not reset the user's border appearance.

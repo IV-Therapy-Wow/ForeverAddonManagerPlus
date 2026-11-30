@@ -1,6 +1,14 @@
-CURSEFORGE RELEASE FILES
+CurseForge release — ForeverAddonManagerPlus 1.1.0
 
-1. The installable package is release-kit/ForeverAddonManagerPlus.zip. It contains only the ForeverAddonManagerPlus addon folder.
-2. Before committing this release, update the manual-changelog filename in the Git repository's root .pkgmeta to release-kit/curse-documentation/CHANGELOG_1.0.9.txt.
-3. Use CurseForge_Listing.txt for the plain-text listing and CHANGELOG_1.0.9.txt for this release's changelog. Keep all older changelogs in this folder.
-4. The images in release-kit/images/ are the existing project media. Replace them only when you have new screenshots or artwork to upload.
+1. Upload ForeverAddonManagerPlus-1.1.0.zip as the addon file.
+2. Use CHANGELOG_1.1.0.txt for the release notes.
+3. Paste the formatted description from CurseForge_Listing.txt, or use CurseForge_Description.html if the editor accepts HTML.
+4. Add the gallery images from release-kit/images in this order:
+   - 01-main-window.png — location profiles and addon enablement states.
+   - 02-reload-dialog.png — the in-game prompt when the destination profile needs a reload.
+   - 03-settings-page.png — synchronized and unsynchronized border customization and tooltip options.
+   - 04-hover-tooltip.png — location, sync status, and addon list in the minimap hover tooltip.
+   - 05-minimap-indicator-detail.png — close-up of the round minimap border button.
+5. Keep the original captures in screenshot-references as the unretouched source images.
+
+The standalone install ZIP is duplicated inside release-kit/ForeverAddonManagerPlus.zip. The two installer files should be identical.
