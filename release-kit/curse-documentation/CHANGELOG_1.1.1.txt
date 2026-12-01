@@ -1,0 +1,16 @@
+ForeverAddonManagerPlus 1.1.1
+
+Minimap compatibility, rendering, and runtime maintenance
+
+- Registers the minimap button through standard LibDataBroker and LibDBIcon so Leatrix Plus can discover it in Minimap Button Bag and Kept buttons.
+- LibDBIcon manages dragging, saved position, minimap-shape placement, and the standard minimapPos/hide fields. Existing minimap angle and visibility settings are migrated without resetting addon profiles or preferences.
+- Preserves the custom synchronization borders, thickness controls, rainbow/Twirl/Pulse/Flash effects, idle fading, CPU tooltip sampling, and custom tooltip.
+- Uses a separate circular-alpha minimap icon texture so the opaque square corners in the original AddOns-list artwork are transparent on the minimap. The original AddOns-list icon remains unchanged.
+- Hides LibDBIcon's default background texture and adds a Blizzard Bronze Border setting: Behind Status Glow (default), Bronze Only, or Off. The native bronze tracking border is layered beneath the custom status glow when both are enabled.
+- The custom animation/update logic coexists with LibDBIcon's dragging; LibDBIcon controls its normal hide-on-hover fade when Leatrix Plus requests it.
+- Removes the once-per-second minimap-position polling. Minimap size and UI-scale changes trigger positioning refreshes; the initial wait for the Minimap frame remains.
+- `/famp status` reports LibDBIcon registration and Leatrix Plus Button Bag / Kept buttons state for troubleshooting, plus the active location classifier and any fast-travel gate that is delaying location updates.
+- Fixes a reload-reminder scope error: the prompt function is now forward-declared before earlier UI callbacks call it, preventing a nil-function runtime error.
+- Bundles LibStub, CallbackHandler, LibDataBroker, and LibDBIcon. Leatrix Maps and Leatrix Plus remain optional integrations, not dependencies.
+
+No addon profiles, location rules, or SavedVariables are reset. The addon version remains 1.1.1.

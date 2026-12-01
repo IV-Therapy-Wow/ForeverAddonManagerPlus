@@ -1,176 +1,39 @@
-ForeverAddonManagerPlus
-Version 1.0.9
-A full-feature addon manager for World of Warcraft: Forever.
+ForeverAddonManagerPlus 1.1.1
 
-WHAT IT DOES
+Keep the addons you want for each kind of activity, without having to rebuild your setup every time you move somewhere new.
 
-ForeverAddonManagerPlus keeps your addon setup organized around where you are
-playing and what role you have selected. It manages addon enable/disable
-profiles for these location types:
+ForeverAddonManagerPlus saves separate addon profiles for World, City, Instance, Raid, Battleground, and Fishing. You can also keep profiles for your character's class and role. Fishing is selected while a fishing rod is equipped, and places such as Stranglethorn Vale stay under World rather than being treated as a city.
 
-- World
-- City
-- Instance (dungeons)
-- Raid
-- Battleground
-- Arena
-- Deeprun Tram
-- Scenario
-- Other instance types
+The manager also checks whether the addons currently enabled on your character match the profile for the situation you're in. A circular border around the minimap button shows the result. The synchronized and unsynchronized states can each have their own colour, rainbow, animation effects, Twirl speed, and independently adjustable border thickness. Inner thickness has 25 fine steps, while outer thickness has 8 steps up to 20% larger than its default size. The hover tooltip can show your location, character class and role, synchronization status, and addon list; CPU usage is optional.
 
-The active location profile is selected automatically as you move between
-these areas. The manager checks which addons actually need to change, and only
-stages those changes. A UI reload is required before enabled or disabled addons
-take effect. When a location profile changes addon states, the manager asks
-whether to reload now or later. When you change roles, you can apply the new
-role profile immediately or have it applied when you close the manager.
+The minimap button registers through the standard LibDataBroker and LibDBIcon libraries, making it discoverable by Leatrix Plus's Minimap Button Bag and Kept buttons configuration. Use `/famp status` to verify registration and check the Leatrix Plus bag/exclusion settings in-game. LibDBIcon handles dragging, saved position, and minimap-shape placement. The custom synchronization borders, animations, idle fading, circular-alpha minimap icon, and tooltip remain part of ForeverAddonManagerPlus. The default square LibDBIcon background is hidden. The native Blizzard bronze tracking border has an independent setting with Behind Status Glow (default), Bronze Only, and Off modes. When enabled with the status glow, the native bronze border is rendered underneath it. A separate circular-alpha minimap icon prevents square image corners from appearing behind the custom synchronization ring. When Leatrix Plus enables its standard Hide addon buttons fade, ForeverAddonManagerPlus lets LibDBIcon control that fade instead of competing with it. The position is no longer polled every second; the addon refreshes its placement on minimap-size and display-scale changes. The required libraries are bundled, so Leatrix Plus and Leatrix Maps are not dependencies.
 
-CLASS AND ROLE PROFILES
+Location changes are handled with a little more care. Passing through a city on a flight path does not trigger its profile, the Deeprun Tram is ignored, and reload reminders stay hidden during combat. When travel or combat ends, the manager checks again and only shows a reminder if the mismatch is still there. It never reloads the UI without your approval.
 
-You can keep separate profiles for each character class and select a role:
+Settings save as soon as you change them. Reset Defaults affects only the Settings page. To clear every saved profile and preference and start again, use `/famp reset all` and confirm the prompt.
 
-- DPS
-- Healer
-- Tank
-- Support
+Commands
 
-Each class and role has its own set of location profiles. This lets you use a
-different addon setup for the same raid, dungeon, city, or battleground when
-you change between roles. Role selection is manual; the manager does not try
-to guess your role from the area you enter, and it does not change your talents
-or your actual group role.
+/famp                         Open or close the manager.
+/famp scan                    Refresh the installed-addon inventory.
+/famp minimap                 Toggle the minimap button.
+/famp cpu                     Toggle the optional CPU readout in the hover tooltip.
+/famp location                Report the detected location type and zone.
+/famp reload                  Apply the current location profile and reload the UI.
+/famp status                  Show startup status, LibDBIcon/Leatrix Plus integration diagnostics, and location-detection/transport-gate state.
+/famp reset all               Delete all saved manager profiles and preferences after confirmation.
 
-CUSTOM PROFILES
+Location testing:
+/famp settype world
+/famp settype city
+/famp settype instance
+/famp settype raid
+/famp settype battleground
+/famp settype fishing
+/famp settype here            Clear a test override and return to actual detection.
 
-Each location can have additional named profiles. You can make a copy of the
-current profile, edit it for a different activity or play style, and choose
-which profile is active for that location. Profiles are kept separately for
-each class and role.
+Test location overrides are temporary. They clear on a real location or equipment change, on `/reload`, or automatically after 60 seconds. `/famp location` reports the actual detected type even when a temporary test override is active.
 
-ADDON LIST AND SAVED ADDON SETTINGS
+Profiles for addons that are not currently installed are retained. An installed-addon scan updates availability; it does not delete saved addon choices. The manager does not modify other addon's SavedVariables.
 
-The checkbox shows the setting saved in the selected profile. The colored dot
-shows the live state: green means loaded, red means not currently loaded, and
-grey means the addon is missing. An addon that has been disabled can remain
-loaded until the next reload. You can refresh the installed-addon inventory
-and open Blizzard's standard AddOns window from the manager. The manager
-protects itself and Blizzard UI addons from profile-based disabling. On a new
-installation, the default location profiles start with the enabled/disabled
-settings shown in Blizzard's AddOns window. Later scans leave saved choices
-alone and only fill in settings for newly discovered addons.
-
-You can copy the active profile from another location tab with the "Copy
-settings from" menu. The manager asks before copying, and the copied settings
-go into the current tab as an unsaved draft. Review them and click Save Page
-when you want to keep them. The "Synchronize from Blizzard Settings" button
-works the same way for the current tab; its Save Page button is enabled after
-the sync. The all-tabs option asks for a second confirmation and saves the
-active profile on all nine tabs in the current profile set. Other named profile
-copies and other class/role sets are left alone.
-
-Addon settings are tied to the addon's folder name. The saved registry keeps
-profile choices for addons that are temporarily uninstalled, so those choices
-are still there when the addon is installed again. Missing addons are hidden
-from the list by default; turn on "Show missing addons" when you want to see
-them. Refreshing the installed-addon list does not erase their saved settings.
-
-MINIMAP BUTTON AND STATUS TOOLTIP
-
-The movable minimap button can be shown or hidden from the Settings page. It
-can be dragged around the minimap and adjusts to different minimap shapes. It
-fades when it is not being used. Its tooltip can show your class icon and name
-on one line, your selected role and role icon on the next, your current location
-type and location name, and an optional list of installed addons. Addon names
-keep their own colours; a small green or red dot appears before each name to
-show whether it is running. You can choose whether the class and role
-information and addon list appear in the tooltip.
-
-MANAGER WINDOW
-
-The manager uses an expanded, resizable-to-screen layout that leaves some of
-the game visible around it. The tab you're viewing has a green outline and
-bright white text, so it's always clear which page is selected. When that tab
-matches the area you're actually in, a round green marker and the words "THIS
-RULESET IS ACTIVE" identify the active ruleset. The original nebula background
-stays as it was.
-
-The addon list scrolls smoothly with the mouse wheel and has a scrollbar with
-up and down buttons. The selected tab's copy and sync controls are in the same
-window. Copying from another tab asks first and still requires Save Page.
-Toggle Addons warns before leaving if you have unsaved edits, and lets you
-cancel, discard, or save before opening Blizzard's AddOns window. The Command
-List button opens the slash-command reference; click a command to select it
-for copying. The footer stays blank until you make a change, then shows whether
-it has been saved.
-
-GETTING STARTED
-
-1. Place the ForeverAddonManagerPlus folder in Interface/AddOns.
-2. Enable ForeverAddonManagerPlus in the AddOns list at character select.
-3. Log in and type /famp, or use the minimap button.
-4. The first-use reminder explains the initial setup. The default profiles
-   are already filled from Blizzard's current AddOns settings.
-5. Select a location page, review its addon selections, and use Save Page to
-   finish the setup. You can then adjust profiles for your other locations.
-
-SLASH COMMANDS
-
-- /famp or /foreveraddonsplus: open or close the manager.
-- /famp scan or /famp refresh: refresh the installed-addon list.
-- /famp minimap: show or hide the minimap button.
-- /famp location: report the detected location type.
-- /famp reload: reload when addon changes are waiting.
-- /famp status: show whether the manager window and minimap button initialized.
-- /famp help: display the command list.
-
-Created by IV Therapy
-Waffle House Guild — PVP Ruleset
-November 24, 2026
-
-OPEN-SOURCE LICENSE AND PERMISSIONS
-
-ForeverAddonManagerPlus is an independent community addon for World of
-Warcraft: Forever. It is released under the MIT License. Copyright (c) 2026
-IV Therapy.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and its associated documentation files (the "Software"), to
-deal in the Software without restriction, including without limitation the
-rights to use, copy, inspect, modify, merge, publish, distribute, sublicense,
-and/or sell copies of the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following conditions: the above
-copyright notice and this permission notice must be included in all copies or
-substantial portions of the Software.
-
-This permission is worldwide, perpetual, non-exclusive, and royalty-free,
-subject to the terms of the MIT License. No separate consent
-from IV Therapy is required to use, inspect, fork, modify, keep an independent
-version, or redistribute the Software. The Software is provided "AS IS",
-without warranty of any kind, express or implied. The full license terms are
-included in LICENSE.txt.
-
-This addon was created by IV Therapy of Waffle House Guild on the PVP Ruleset.
-It is an independent community project and is not affiliated with, sponsored
-by, or endorsed by Blizzard Entertainment or the operators of WoW Forever.
-World of Warcraft names, trademarks, game content, and third-party assets
-remain the property of their respective owners. This license does not grant
-rights to those materials.
-
-COMMUNITY PRINCIPLE
-
-I believe making people pay for addons should be against the core values of
-any real gamer. Games are about enjoying the experience in the way each player
-chooses, and customization tools and quality-of-life features should be
-available to everyone. Keeping those tools away from other players only limits
-how they can enjoy the game and hurts the community as a whole. I make the
-original project available without a purchase requirement.
-
-The MIT License does not add a non-commercial restriction and allows copies or
-modified versions to be redistributed, including for a fee, as long as its
-terms are followed. The community principle above explains my view; it does
-not add restrictions to the MIT License.
-
-Version 1.0.9
-CITY PROFILE DETECTION
-
-The City profile is limited to the major auction-house hubs listed by the addon. Inns and resting areas in smaller towns, such as Gadgetzan, do not switch you to the City profile.
+ForeverAddonManagerPlus is an independent community addon for World of Warcraft: Forever. It is released under the MIT License. The full license is included in this folder. It is not affiliated with or endorsed by Blizzard Entertainment or the operators of WoW Forever.

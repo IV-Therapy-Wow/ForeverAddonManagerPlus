@@ -1,10 +1,12 @@
-ForeverAddonManagerPlus 1.1.0
+ForeverAddonManagerPlus 1.1.1
 
 Keep the right addons enabled for the place you're in — and know when your current setup needs a reload.
 
 ForeverAddonManagerPlus lets you save different addon setups for World, City, Instance, Raid, Battleground, and Fishing. You can also keep separate profiles for your character's class and role, so the addons you prefer for each situation are ready when you need them.
 
 It does more than switch profiles. The manager compares the addons currently enabled on your character with the profile saved for the situation you're in. A circular border around the minimap button gives you a quick visual cue: synchronized when everything matches, unsynchronized when a reload is needed. You can choose different colours, effects, speeds, and border thickness for each state, including a rotating rainbow. The hover tooltip can show your location, class and role, synchronization status, and addon list.
+
+The minimap button uses the standard LibDataBroker and LibDBIcon system. It can be managed by compatible minimap addons, including Leatrix Plus: it appears in the Minimap Button Bag and Kept buttons editor, so you can put it in the bag or keep it on the minimap. Its custom synchronization borders and animations remain intact.
 
 Location changes are handled with care. Passing through a city on a flight path won't trigger a profile change, the Deeprun Tram is ignored, and reload reminders stay hidden during combat. Once travel or combat ends, the manager checks again and only shows the reminder if the mismatch is still there. It never reloads the UI without your approval.
 
@@ -14,6 +16,6 @@ Settings save as you change them. Reset Defaults restores only Settings-page pre
 
 Created by IV Therapy
 Waffle House Guild — PVP Ruleset
-Version 1.1.0
+Version 1.1.1
 
 ForeverAddonManagerPlus is an independent community addon for World of Warcraft: Forever, released under the MIT License. It is not affiliated with or endorsed by Blizzard Entertainment or the operators of WoW Forever.

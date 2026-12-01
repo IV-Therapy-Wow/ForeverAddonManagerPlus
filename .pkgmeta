@@ -1,11 +1,12 @@
 package-as: ForeverAddonManagerPlus
 
+enable-nolib-creation: no
+
 ignore:
   - release-kit
-
-move-folders:
-  ForeverAddonManagerPlus/ForeverAddonManagerPlus: ForeverAddonManagerPlus
+  - README.txt
+  - CHANGELOG_1.1.1.txt
 
 manual-changelog:
-  filename: release-kit/curse-documentation/CHANGELOG_1.0.9.txt
+  filename: release-kit/curse-documentation/CHANGELOG_1.1.1.txt
   markup-type: plain
